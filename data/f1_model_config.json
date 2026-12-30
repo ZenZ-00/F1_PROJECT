@@ -1,0 +1,49 @@
+{
+  "feature_cols": [
+    "grid",
+    "quali_position",
+    "best_quali_time_sec",
+    "driver_points_before",
+    "driver_position_before",
+    "driver_wins_before",
+    "constructor_points_before",
+    "constructor_position_before",
+    "constructor_wins_before",
+    "driver_age",
+    "temperature",
+    "precipitation",
+    "windspeed",
+    "hist_avg_pit_stops",
+    "hist_avg_pit_duration_ms",
+    "driver_win_rate",
+    "driver_avg_finish",
+    "track_win_rate",
+    "track_avg_finish",
+    "team_win_rate",
+    "team_avg_finish",
+    "qualifying_performance"
+  ],
+  "fill_values": {
+    "driver_win_rate": 0.050159159045360016,
+    "driver_avg_finish": 10.569873972457076,
+    "track_win_rate": 0.06138259833134684,
+    "track_avg_finish": 9.73398887564561,
+    "team_win_rate": 0.05088086558071227,
+    "team_avg_finish": 10.476688753844286,
+    "qualifying_performance": 0.5006497725795972
+  },
+  "params": {
+    "n_estimators": 300,
+    "max_depth": 8,
+    "learning_rate": 0.01,
+    "subsample": 0.7,
+    "colsample_bytree": 1.0,
+    "min_child_weight": 7,
+    "gamma": 0.5,
+    "reg_alpha": 0.1,
+    "reg_lambda": 2,
+    "scale_pos_weight": 18.992125984251967,
+    "eval_metric": "logloss",
+    "random_state": 42
+  }
+}

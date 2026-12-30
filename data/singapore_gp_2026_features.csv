@@ -1,0 +1,23 @@
+year,round,raceName,raceDate,circuitName,circuitCountry,alt,driverName,constructorName,grid,quali_position,best_quali_time_sec,driver_points_before,driver_position_before,driver_wins_before,constructor_points_before,constructor_position_before,constructor_wins_before,driver_age,temperature,precipitation,windspeed,hist_avg_pit_stops,hist_avg_pit_duration_ms
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Max Verstappen,Red Bull,1,1,91.373,196,5,1,306,4,1,29.03,29.5,0.0,7.6,1.9689,82394.6
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Charles Leclerc,Ferrari,2,2,91.427,197,4,1,418,2,2,28.99,29.5,0.0,7.6,1.75,99731.9
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Lewis Hamilton,Ferrari,3,3,91.496,221,3,1,418,2,2,41.76,29.5,0.0,7.6,2.0181,75924.9
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Kimi Antonelli,Mercedes,4,4,91.562,325,1,8,561,1,11,20.13,29.5,0.0,7.6,1.9194,107906.8
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Lando Norris,McLaren,5,5,91.712,189,6,2,317,3,2,26.91,29.5,0.0,7.6,1.9032,123234.8
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Oscar Piastri,McLaren,6,7,91.86,128,7,0,317,3,2,25.51,29.5,0.0,7.6,1.9535,162023.4
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Pierre Gasly,Alpine,7,8,92.225,41,10,0,68,6,0,30.67,29.5,0.0,7.6,1.8143,117186.8
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Liam Lawson,Racing Bulls,8,9,92.319,69,9,0,94,5,0,24.66,29.5,0.0,7.6,2.6364,120845.6
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Arvid Lindblad,Racing Bulls,9,10,92.498,38,11,0,94,5,0,19.18,29.5,0.0,7.6,2.6364,120845.6
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Nico Hulkenberg,Audi,10,11,92.784,9,15,0,19,8,0,39.15,29.5,0.0,7.6,2.0208,55217.5
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Oliver Bearman,Haas,11,12,92.908,23,13,0,30,7,0,21.43,29.5,0.0,7.6,1.7786,117196.0
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Esteban Ocon,Haas,12,13,93.323,7,16,0,30,7,0,30.06,29.5,0.0,7.6,1.7786,117196.0
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Carlos Sainz,Williams,13,14,93.526,7,18,0,12,9,0,32.11,29.5,0.0,7.6,1.8168,103668.2
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Gabriel Bortoleto,Audi,14,15,93.658,10,14,0,19,8,0,21.99,29.5,0.0,7.6,2.0208,55217.5
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Franco Colapinto,Alpine,15,16,93.261,27,12,0,68,6,0,23.38,29.5,0.0,7.6,1.8143,117186.8
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Fernando Alonso,Aston Martin,16,17,94.223,7,17,0,7,10,0,45.2,29.5,0.0,7.6,2.0699,85750.5
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Alex Albon,Williams,17,18,94.289,5,19,0,12,9,0,30.55,29.5,0.0,7.6,1.8763,82912.1
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Lance Stroll,Aston Martin,18,19,94.946,0,21,0,7,10,0,27.95,29.5,0.0,7.6,1.8861,93359.7
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Sergio Perez,Cadillac,19,20,95.123,0,23,0,0,11,0,36.71,29.5,0.0,7.6,2.015,70088.2
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Valtteri Bottas,Cadillac,20,21,95.984,0,22,0,0,11,0,37.12,29.5,0.0,7.6,1.8875,89241.3
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,George Russell,Mercedes,21,6,91.747,236,2,3,561,1,11,28.65,29.5,0.0,7.6,1.9194,107906.8
+2026,17,Singapore Grand Prix,2026-10-11,Marina Bay Street Circuit,Singapore,18,Isack Hadjar,Red Bull,22,22,,96,8,0,306,4,1,22.03,29.5,0.0,7.6,1.9689,82394.6
