@@ -1,5 +1,6 @@
 import io
 import json
+import sys
 from pathlib import Path
 
 import altair as alt
@@ -8,6 +9,12 @@ import streamlit as st
 from xgboost import XGBClassifier
 
 import f1_logic as f1
+
+# Kalau dijalankan dengan "python app.py" / tombol Run, teruskan ke Streamlit.
+if __name__ == '__main__' and not st.runtime.exists():
+    from streamlit.web import cli
+    sys.argv = ['streamlit', 'run', str(Path(__file__).resolve())]
+    sys.exit(cli.main())
 
 DATA_DIR = Path(__file__).parent / 'data'
 FILES = {
@@ -115,6 +122,59 @@ def page_accuracy():
                           columns=['Prediksi kalah', 'Prediksi menang']))
 
 
+def page_history():
+    st.title('📚 History Race')
+    data_raw, = need('data')
+    df = load_history(data_raw)
+
+    c1, c2 = st.columns(2)
+    year = c1.selectbox('Tahun', sorted(df['year'].unique(), reverse=True))
+    season = df[df['year'] == year]
+    # urut sesuai kalender; hanya sirkuit yang dipakai pada tahun itu
+    circuit = c2.selectbox('Lokasi (sirkuit)', season['circuitName'].unique(), key=f'loc_{year}')
+    at_circuit = season[season['circuitName'] == circuit]
+    # satu sirkuit bisa dipakai 2 kali dalam semusim
+    ids = at_circuit['raceId'].unique().tolist()
+    dates = {i: at_circuit.loc[at_circuit['raceId'] == i, 'raceDate'].iloc[0] for i in ids}
+    race_id = ids[0]
+    if len(ids) > 1:
+        race_id = st.radio('Tanggal balapan', ids, horizontal=True,
+                           format_func=lambda i: f"{dates[i]:%d-%m-%Y}")
+    race = at_circuit[at_circuit['raceId'] == race_id].sort_values('positionOrder')
+
+    name = race['raceName'].iloc[0] if 'raceName' in race else circuit
+    st.subheader(f'{name} {year}')
+    st.caption(f'{circuit} · {dates[race_id]:%d-%m-%Y}')
+
+    podium = race.head(3)
+    for col, medal, (_, r) in zip(st.columns(3), ['🥇', '🥈', '🥉'], podium.iterrows()):
+        col.metric(f"{medal} P{r['positionOrder']}", r['driverName'])
+        col.caption(f"{r['constructorName']} · start P{int(r['grid'])}")
+
+    w1, w2, w3 = st.columns(3)
+    first = race.iloc[0]
+    w1.metric('Suhu', f"{first['temperature']:.1f} °C")
+    w2.metric('Curah hujan', f"{first['precipitation']:.1f}")
+    w3.metric('Angin', f"{first['windspeed']:.1f}")
+
+    st.subheader('Hasil lengkap')
+    columns = {'positionOrder': 'Finish', 'driverName': 'Driver', 'constructorName': 'Tim',
+               'grid': 'Start', 'quali_position': 'Kualifikasi'}
+    table = race[list(columns)].rename(columns=columns)
+    st.dataframe(table, hide_index=True, width='stretch')
+    st.download_button('Download hasil race (CSV)', table.to_csv(index=False),
+                       f'race_{year}_{race_id}.csv', 'text/csv')
+
+    tab1, tab2 = st.tabs([f'Pemenang musim {year}', 'Pemenang di sirkuit ini'])
+    winners = df[df['positionOrder'] == 1].rename(
+        columns={'year': 'Tahun', 'circuitName': 'Sirkuit', **columns})
+    winners['Tanggal'] = winners['raceDate'].dt.strftime('%d-%m-%Y')
+    tab1.dataframe(winners.loc[winners['Tahun'] == year, ['Tanggal', 'Sirkuit', 'Driver', 'Tim', 'Start']],
+                   hide_index=True, width='stretch')
+    tab2.dataframe(winners.loc[winners['Sirkuit'] == circuit, ['Tanggal', 'Driver', 'Tim', 'Start']],
+                   hide_index=True, width='stretch')
+
+
 ABU_DHABI = ['Lando Norris', 'Oscar Piastri', 'Carlos Sainz', 'Max Verstappen', 'Pierre Gasly',
              'George Russell', 'Nico Hülkenberg', 'Fernando Alonso', 'Valtteri Bottas',
              'Sergio Pérez', 'Yuki Tsunoda', 'Liam Lawson', 'Lance Stroll', 'Kevin Magnussen',
@@ -207,6 +267,7 @@ def page_singapore():
 
 nav = st.navigation([
     st.Page(page_home, title='Beranda', icon='🏠', default=True),
+    st.Page(page_history, title='History Race', icon='📚'),
     st.Page(page_accuracy, title='Akurasi Model', icon='📊'),
     st.Page(page_simulation, title='Simulasi Race', icon='🛠️'),
     st.Page(page_singapore, title='Singapore GP 2026', icon='🏁'),

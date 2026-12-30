@@ -10,7 +10,7 @@ Salin 4 file ini dari Google Drive (F1-Project) ke folder `data/`:
 
 ## Jalankan (Python 3.10+)
     pip install -r requirements.txt
-    streamlit run app.py
+    python -m streamlit run app.py
 
 Website terbuka di http://localhost:8501
 
